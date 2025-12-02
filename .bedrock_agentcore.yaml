@@ -1,0 +1,114 @@
+default_agent: detective_agent
+agents:
+  location_agent:
+    name: location_agent
+    entrypoint: /home/ubuntu/environment/GameDay/pizza-caper/location_agent.py
+    deployment_type: container
+    runtime_type: null
+    platform: linux/arm64
+    container_runtime: docker
+    source_path: /home/ubuntu/environment/GameDay/pizza-caper
+    aws:
+      execution_role: arn:aws:iam::861276120271:role/PizzaRoll
+      execution_role_auto_create: true
+      account: '861276120271'
+      region: us-east-1
+      ecr_repository: 861276120271.dkr.ecr.us-east-1.amazonaws.com/bedrock-agentcore-location_agent
+      ecr_auto_create: false
+      s3_path: null
+      s3_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+        network_mode_config: null
+      protocol_configuration:
+        server_protocol: A2A
+      observability:
+        enabled: true
+      lifecycle_configuration:
+        idle_runtime_session_timeout: null
+        max_lifetime: null
+    bedrock_agentcore:
+      agent_id: location_agent-uurR5jF8bN
+      agent_arn: arn:aws:bedrock-agentcore:us-east-1:861276120271:runtime/location_agent-uurR5jF8bN
+      agent_session_id: null
+    codebuild:
+      project_name: bedrock-agentcore-location_agent-builder
+      execution_role: arn:aws:iam::861276120271:role/AmazonBedrockAgentCoreSDKCodeBuild-us-east-1-b7d9b727d2
+      source_bucket: bedrock-agentcore-codebuild-sources-861276120271-us-east-1
+    memory:
+      mode: STM_ONLY
+      memory_id: location_agent_mem-Ud4ZoX6ELM
+      memory_arn: arn:aws:bedrock-agentcore:us-east-1:861276120271:memory/location_agent_mem-Ud4ZoX6ELM
+      memory_name: location_agent_mem
+      event_expiry_days: 30
+      first_invoke_memory_check_done: true
+      was_created_by_toolkit: false
+    identity:
+      credential_providers: []
+      workload: null
+    authorizer_configuration:
+      customJWTAuthorizer:
+        discoveryUrl: https://cognito-idp.us-east-1.amazonaws.com/us-east-1_Ar8qYfftl/.well-known/openid-configuration
+        allowedClients:
+        - 3542edt2ld87mkakcl8kppfgvk
+    request_header_configuration: null
+    oauth_configuration: null
+    api_key_env_var_name: null
+    api_key_credential_provider_name: null
+    is_generated_by_agentcore_create: false
+  detective_agent:
+    name: detective_agent
+    entrypoint: /home/ubuntu/environment/GameDay/pizza-caper/detective_agent.py
+    deployment_type: container
+    runtime_type: null
+    platform: linux/arm64
+    container_runtime: docker
+    source_path: /home/ubuntu/environment/GameDay/pizza-caper
+    aws:
+      execution_role: arn:aws:iam::861276120271:role/PizzaRoll
+      execution_role_auto_create: true
+      account: '861276120271'
+      region: us-east-1
+      ecr_repository: 861276120271.dkr.ecr.us-east-1.amazonaws.com/bedrock-agentcore-detective_agent
+      ecr_auto_create: false
+      s3_path: null
+      s3_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+        network_mode_config: null
+      protocol_configuration:
+        server_protocol: A2A
+      observability:
+        enabled: true
+      lifecycle_configuration:
+        idle_runtime_session_timeout: null
+        max_lifetime: null
+    bedrock_agentcore:
+      agent_id: detective_agent-Gw31hg4PdC
+      agent_arn: arn:aws:bedrock-agentcore:us-east-1:861276120271:runtime/detective_agent-Gw31hg4PdC
+      agent_session_id: null
+    codebuild:
+      project_name: null
+      execution_role: null
+      source_bucket: null
+    memory:
+      mode: STM_ONLY
+      memory_id: detective_agent_mem-gWuijV3H6K
+      memory_arn: arn:aws:bedrock-agentcore:us-east-1:861276120271:memory/detective_agent_mem-gWuijV3H6K
+      memory_name: detective_agent_mem
+      event_expiry_days: 30
+      first_invoke_memory_check_done: true
+      was_created_by_toolkit: false
+    identity:
+      credential_providers: []
+      workload: null
+    authorizer_configuration:
+      customJWTAuthorizer:
+        discoveryUrl: https://cognito-idp.us-east-1.amazonaws.com/us-east-1_Ar8qYfftl/.well-known/openid-configuration
+        allowedClients:
+        - 3542edt2ld87mkakcl8kppfgvk
+    request_header_configuration: null
+    oauth_configuration: null
+    api_key_env_var_name: null
+    api_key_credential_provider_name: null
+    is_generated_by_agentcore_create: false

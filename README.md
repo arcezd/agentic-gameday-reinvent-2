@@ -30,3 +30,5 @@ source export_env.sh
 streamlit run a2a_frontend.py
 ```
 
+https://cognito-idp.us-east-1.amazonaws.com/us-east-1_Ar8qYfftl/.well-known/openid-configuration
+3542edt2ld87mkakcl8kppfgvk
